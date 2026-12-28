@@ -1,0 +1,39 @@
+<header class="flex flex-wrap items-center justify-between gap-4 bg-neutral-100 px-6 py-4 font-['Baloo_Thambi_2'] text-[20px] font-bold text-[#242424] md:px-16">
+  <a routerLink="/">
+    <img src="images/logo.png" alt="Super Fitness" class="w-20" />
+  </a>
+
+  <button type="button" class="text-2xl lg:hidden" aria-label="Menu"
+    [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">☰</button>
+
+  <div class="w-full flex-col items-center gap-4 lg:flex lg:w-auto lg:flex-1 lg:flex-row"
+    [class.hidden]="!menuOpen()" [class.flex]="menuOpen()">
+    <nav class="flex flex-col items-center gap-4 leading-6 lg:mx-auto lg:flex-row lg:gap-10">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="text-[#FF4100]"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="transition-colors hover:text-[#FF4100]" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="flex gap-4 leading-4">
+      <a routerLink="/auth/login" class="flex items-center" (click)="closeMenu()">
+        <span class="flex h-[45px] min-w-[77px] items-center justify-center rounded-[20px] bg-[#FF4100] px-4 py-2 text-white">
+          Login
+        </span>
+        <span class="-ml-2 flex size-[45px] items-center justify-center rounded-full border-2 border-white bg-[#FF4100] text-white">
+          <svg lucideArrowUpRight [size]="20" aria-hidden="true"></svg>
+        </span>
+      </a>
+
+      <a routerLink="/auth/register" class="flex items-center" (click)="closeMenu()">
+        <span class="flex h-[45px] min-w-[77px] items-center justify-center rounded-[20px] border border-[#FF4100] px-4 py-2 text-[#FF4100]">
+          Sign Up
+        </span>
+        <span class="-ml-2 flex size-[45px] items-center justify-center rounded-full border-2 border-white bg-[#FF4100] text-white">
+          <svg lucideArrowUpRight [size]="20" aria-hidden="true"></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
