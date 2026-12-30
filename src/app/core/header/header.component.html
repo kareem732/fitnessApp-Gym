@@ -1,0 +1,59 @@
+<header class="relative flex items-center justify-between bg-neutral-100 px-6 py-4 font-['Baloo_Thambi_2'] text-[20px] font-bold text-[#242424] lg:px-16">
+  <a routerLink="/">
+    <img src="images/logo.png" alt="Super Fitness" class="w-24 lg:w-20" />
+  </a>
+
+  <!-- Desktop -->
+  <nav class="hidden gap-10 lg:flex">
+    @for (link of links; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="text-[#FF4100]"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="transition-colors hover:text-[#FF4100]">{{ link.label }}</a>
+    }
+  </nav>
+  <div class="hidden lg:block">
+    <ng-container [ngTemplateOutlet]="authButtons" />
+  </div>
+
+  <!-- Mobile button -->
+  <button type="button" aria-label="Menu" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()"
+    class="relative z-30 flex size-14 flex-col items-center justify-center gap-1.5 rounded-full bg-[#FF4100] lg:hidden">
+    <span class="h-0.5 w-6 rounded bg-white"></span>
+    <span class="h-0.5 w-5 rounded bg-white"></span>
+    <span class="h-0.5 w-4 rounded bg-white"></span>
+  </button>
+
+  <!-- Mobile menu -->
+  @if (menuOpen()) {
+    <div class="absolute left-0 top-0 z-20 flex w-[85%] flex-col gap-8 bg-[#242424] p-6 text-white lg:hidden">
+      <img src="images/logo.png" alt="Super Fitness" class="w-28" />
+
+      <nav class="flex flex-col gap-6 text-2xl">
+        @for (link of links; track link.path) {
+          <a [routerLink]="link.path" routerLinkActive="text-[#FF4100]"
+            [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">{{ link.label }}</a>
+        }
+      </nav>
+
+      <ng-container [ngTemplateOutlet]="authButtons" />
+    </div>
+  }
+</header>
+
+<ng-template #authButtons>
+  <div class="flex flex-wrap gap-4 uppercase leading-4">
+    <a routerLink="/auth/login" class="flex items-center" (click)="closeMenu()">
+      <span class="flex h-[45px] min-w-[77px] items-center justify-center rounded-[20px] bg-[#FF4100] px-4 text-white">Login</span>
+      <span class="-ml-2 flex size-[45px] items-center justify-center rounded-full border-2 border-white bg-[#FF4100] text-white">
+        <svg lucideArrowUpRight [size]="20" aria-hidden="true"></svg>
+      </span>
+    </a>
+
+    <a routerLink="/auth/register" class="flex items-center" (click)="closeMenu()">
+      <span class="flex h-[45px] min-w-[77px] items-center justify-center rounded-[20px] border border-[#FF4100] px-4 text-[#FF4100]">Sign Up</span>
+      <span class="-ml-2 flex size-[45px] items-center justify-center rounded-full border-2 border-white bg-[#FF4100] text-white">
+        <svg lucideArrowUpRight [size]="20" aria-hidden="true"></svg>
+      </span>
+    </a>
+  </div>
+</ng-template>
